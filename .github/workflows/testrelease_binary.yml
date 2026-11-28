@@ -25,4 +25,5 @@ jobs:
       candidate-version: ${{ inputs.candidate-version || '' }}
       repository-url: https://test.pypi.org/legacy/
     secrets:
-      upload-token: ${{ secrets.TEST_PYPI_TOKEN }}
+      mfem-upload-token: ${{ secrets.TEST_PYPI_TOKEN_MFEM }}
+      mpich-upload-token: ${{ secrets.TEST_PYPI_TOKEN_MFEM_MPICH }}

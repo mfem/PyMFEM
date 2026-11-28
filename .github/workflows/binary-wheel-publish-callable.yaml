@@ -16,7 +16,9 @@ on:
         type: string
         required: true
     secrets:
-      upload-token:
+      mfem-upload-token:
+        required: false
+      mpich-upload-token:
         required: false
 
 permissions:
@@ -245,15 +247,24 @@ jobs:
           name: binary-release
           path: dist
 
-      - name: Upload the validated release
+      - name: Install Twine
+        run: pip install twine
+
+      - name: Upload the validated mfem release
         env:
           TWINE_USERNAME: __token__
-          TWINE_PASSWORD: ${{ secrets.upload-token }}
+          TWINE_PASSWORD: ${{ secrets.mfem-upload-token }}
           TWINE_REPOSITORY_URL: ${{ inputs.repository-url }}
           TWINE_NON_INTERACTIVE: '1'
-        run: |
-          pip install twine
-          twine upload --verbose dist/linux/* dist/macos/*
+        run: twine upload --verbose dist/linux/mfem-*.tar.gz dist/linux/mfem-*.whl dist/macos/mfem-*.whl
+
+      - name: Upload the validated mfem-mpich release
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.mpich-upload-token }}
+          TWINE_REPOSITORY_URL: ${{ inputs.repository-url }}
+          TWINE_NON_INTERACTIVE: '1'
+        run: twine upload --verbose dist/linux/mfem_mpich-*.whl dist/macos/mfem_mpich-*.whl
 
   downloaded-linux-pair:
     needs: [sdist, publish]
