@@ -103,6 +103,7 @@ jobs:
     - name: Install MPI
       if: inputs.parallel
       run: |
+        sudo apt update
         sudo apt-get install openmpi-bin libopenmpi-dev
         export OMPI_MCA_rmaps_base_oversubscribe=1
         # (broken?) sudo apt-get install mpich libmpich-dev
