@@ -18,8 +18,8 @@ pip install mfem
 ```
 
 ### Using pip (MPICH parallel MFEM with GSLIB/HYPRE/METIS)
-
-For Linux x86_64 releases with matching parallel wheels (Python 3.11–3.14):
+Parallel version of binary is also available for Linux x86_64 and AppleSilicon. This binary release
+rely on the mpich PyPI package and mpi4py for the MPI functionality.
 
 ```shell
 pip install "mfem[mpich]"
