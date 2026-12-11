@@ -41,6 +41,10 @@ namespace mfem {
 %pythonappend VectorFEDomainLFDivIntegrator::VectorFEDomainLFDivIntegrator %{
     self._coeff = QF
 %}
+%pythonappend DGBdrDisplacementLFIntegrator::DGBdrDisplacementLFIntegrator %{
+    self._ir=ir
+    self._coeff = f
+%}
 %pythonappend VectorBoundaryFluxLFIntegrator::VectorBoundaryFluxLFIntegrator %{
     self._ir=ir
     self._coeff = f
