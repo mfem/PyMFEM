@@ -96,15 +96,9 @@ MIXED_SYSTEM_CACHE_PROXY(ParMixedSystemForm, GetParPotentialRHS)
 %}
 
 // the estimator stores references to the integrator and grid functions
-#ifdef MFEM_USE_MPI
 %pythonappend HDGErrorEstimator::HDGErrorEstimator %{
     self._link = args
 %}
-#else
-%pythonappend HDGErrorEstimator::HDGErrorEstimator %{
-    self._link = (integ, solr, solp)
-%}
-#endif
 
 }  // namespace mfem
 
