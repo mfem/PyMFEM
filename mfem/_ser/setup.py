@@ -116,7 +116,7 @@ def get_extensions():
                "bounds", "integrator", "ordering", 
                "dpg", "particleset", "particlevector", "fe_pyramid",
                "multivector", "dgmassinv", "lor", "filteredsolver",
-               "mixed_system"]
+               "mixed_system", "hdg"]
 
     if add_cuda == '1':
         from setup_local import cudainc

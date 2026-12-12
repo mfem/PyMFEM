@@ -124,3 +124,8 @@ try:
     import mfem._ser.dpg as dpg
 except:
     pass
+
+try:
+    import mfem._ser.hdg as hdg
+except:
+    pass

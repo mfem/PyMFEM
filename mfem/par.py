@@ -178,6 +178,11 @@ try:
 except:
     pass
 
+try:
+    import mfem._par.hdg as hdg
+except:
+    pass
+
 
 #
 #   initialize hypre 
