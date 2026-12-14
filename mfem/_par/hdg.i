@@ -11,7 +11,6 @@
 #include "../common/pybilininteg.hpp"
 #include "../common/pynonlininteg.hpp"
 #include "../common/io_stream.hpp"
-using namespace mfem;
 %}
 
 %include "../common/mfem_config.i"
