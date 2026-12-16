@@ -909,9 +909,6 @@ def run(args):
                 vis(q_a, "Heat flux analytic", amr_it)
                 vis(t_a, "Temperature analytic", amr_it)
 
-        # keep the data collections' fields alive until the next iteration
-        run.fields = (q_vh, q_vhs)
-
         # 24. Refine the mesh
         if amr_it < amr_nrefs:
             amr_ref.Apply(mesh)

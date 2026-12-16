@@ -836,9 +836,6 @@ def run(args):
                 if bconv:
                     vis(c_gf, "Velocity", ti)
 
-        # keep the data collections' fields alive until the next step
-        run.fields = (q_vh, q_vhs)
-
     return 0
 
 
