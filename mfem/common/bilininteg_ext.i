@@ -28,6 +28,10 @@ namespace mfem {
     self.own_integs = own_integs
 %}
 
+%pythonappend VectorBlockDiagonalIntegrator::VectorBlockDiagonalIntegrator %{
+    self._coeff = args
+%}
+
 %pythonappend MixedScalarIntegrator::MixedScalarIntegrator %{
     self._coeff = args
 %}
@@ -256,6 +260,10 @@ namespace mfem {
     self._coeff = args
 %}
 
+%pythonappend StressDivergenceIntegrator::StressDivergenceIntegrator %{
+    self._coeff = args
+%}
+
 %pythonappend DivDivIntegrator::DivDivIntegrator %{
     self._coeff = args
 %}
@@ -273,6 +281,14 @@ namespace mfem {
 %}
 
 %pythonappend DGTraceIntegrator::DGTraceIntegrator %{
+    self._coeff = args
+%}
+
+%pythonappend DGNormalTraceIntegrator::DGNormalTraceIntegrator %{
+    self._coeff = args
+%}
+
+%pythonappend DGNormalStressIntegrator::DGNormalStressIntegrator %{
     self._coeff = args
 %}
 

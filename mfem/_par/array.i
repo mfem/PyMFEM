@@ -216,6 +216,8 @@ INSTANTIATE_ARRAY2(Array<int> *, Array<int>, intArray, 1)
 	T *arr = self -> GetRow(i);
         return arr[j];
     }
+    PyErr_SetString(PyExc_TypeError, "Argument must be a tuple (i, j)");
+    return {};
   }
 }
 %template(intArray2D) mfem::Array2D<int>;

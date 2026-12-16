@@ -139,6 +139,17 @@ namespace mfem { class CoefficientVector; }
 %feature("director") mfem::VectorPyCoefficientBase;
 %feature("director") mfem::PyCoefficientBase;
 %feature("director") mfem::MatrixPyCoefficientBase;
+// Only the evaluation callbacks are meant to be overridden in Python. Directors
+// for the inherited virtual Project()/GetCoefficientSize()/EvalSymmetric() would
+// call back to Python, which dispatches virtually to the director again
+// (infinite recursion, e.g. Project(CoefficientVector&) with partial assembly).
+%feature("nodirector") mfem::PyCoefficientBase::Project;
+%feature("nodirector") mfem::PyCoefficientBase::GetCoefficientSize;
+%feature("nodirector") mfem::VectorPyCoefficientBase::Project;
+%feature("nodirector") mfem::VectorPyCoefficientBase::GetCoefficientSize;
+%feature("nodirector") mfem::MatrixPyCoefficientBase::Project;
+%feature("nodirector") mfem::MatrixPyCoefficientBase::GetCoefficientSize;
+%feature("nodirector") mfem::MatrixPyCoefficientBase::EvalSymmetric;
 
 %inline %{
 /* these fakes are only for define the function signature */

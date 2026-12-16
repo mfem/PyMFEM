@@ -133,7 +133,8 @@ def get_extensions():
                "hyperbolic",  "complex_densemat",
                "bounds", "integrator", "ordering",
                "dpg", "particleset", "particlevector", "fe_pyramid",
-               "multivector", "dgmassinv", "lor", "filteredsolver"]
+               "multivector", "dgmassinv", "lor", "filteredsolver",
+               "mixed_system", "hdg"]
 
     if mpiinc != '':
         include_dirs.append(mpiinc)
