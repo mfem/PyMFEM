@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mfem-branch: [darcy-hdg-phase1] # MFEM branch with MixedSystemForm and the HDG miniapps
+        mfem-branch: [master, default] # 'default' uses a specific commit hash defined in setup.py:repos_sha
         python-version: ['3.11', '3.12', '3.13', '3.14']
         parallel: [false]
     name: test-linux | ${{ matrix.mfem-branch }} | ${{ matrix.python-version }} | ${{ matrix.parallel && 'parallel' || 'serial' }}
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mfem-branch: [darcy-hdg-phase1] # MFEM branch with MixedSystemForm and the HDG miniapps
+        mfem-branch: [master, default] # 'default' uses a specific commit hash defined in setup.py:repos_sha
         python-version: ['3.11', '3.12', '3.13', '3.14']
         parallel: [true]
     name: test-linux | ${{ matrix.mfem-branch }} | ${{ matrix.python-version }} | ${{ matrix.parallel && 'parallel' || 'serial' }}
@@ -64,7 +64,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mfem-branch: [darcy-hdg-phase1] # MFEM branch with MixedSystemForm and the HDG miniapps
+        mfem-branch: [master, default] # 'default' uses a specific commit hash defined in setup.py:repos_sha
         parallel: [false, true]
     name: test-fast | ${{ matrix.mfem-branch }} | ${{ matrix.parallel && 'parallel' || 'serial' }}
     uses: ./.github/workflows/build-and-test-callable.yml
@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mfem-branch: [darcy-hdg-phase1]
+        mfem-branch: [master, default]
     name: test-macos | ${{ matrix.mfem-branch }}
     uses: ./.github/workflows/build-and-test-callable.yml
     with:
@@ -94,7 +94,6 @@ jobs:
     uses: ./.github/workflows/build-and-test-callable.yml
     with:
       cuda: true
-      mfem-branch: darcy-hdg-phase1
     name: test-cuda
 
   test-libceed:
@@ -102,7 +101,6 @@ jobs:
     uses: ./.github/workflows/build-and-test-callable.yml
     with:
       libceed: true
-      mfem-branch: darcy-hdg-phase1
     name: test-libceed
 
   test-gslib:
@@ -110,7 +108,6 @@ jobs:
     uses: ./.github/workflows/build-and-test-callable.yml
     with:
       gslib: true
-      mfem-branch: darcy-hdg-phase1
     name: test-gslib
 
   # -------------------------------------------------------------------------------------------------
@@ -119,6 +116,4 @@ jobs:
   test-defaults:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_options == 'defaults' }}
     uses: ./.github/workflows/build-and-test-callable.yml
-    with:
-      mfem-branch: darcy-hdg-phase1
     name: test-defaults
