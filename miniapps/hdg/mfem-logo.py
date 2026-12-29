@@ -18,10 +18,12 @@
                  represents the heat conductivity, where its symmetric and
                  antisymmetric parts can be adjusted. The scalar a is then the
                  heat capacity, which can be zero, changing the problem to
-                 steady-state, indefinite, saddle-point. The initial condition
-                 is MFEM text forming a raster mask. The conductivity has
-                 profile of random Gaussian blobs while velocity has a similar
-                 profile of magnitude with circular orientation.
+                 steady-state, indefinite, saddle-point. The r.h.s. is f = -a *
+                 * <initial temperature> for the definite problem and f =
+                 = -<initial temperature> for the indefinite one. The initial
+                 condition is MFEM text forming a raster mask. The conductivity
+                 has profile of random Gaussian blobs while velocity has
+                 a similar profile of magnitude with circular orientation.
 
                  We discretize with (broken) Raviart-Thomas finite elements
                  (heat flux q) and piecewise discontinuous polynomials
