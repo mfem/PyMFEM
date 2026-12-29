@@ -124,6 +124,13 @@ def extract_numbers(line, case):
 def compare_results(lines1, lines2, case, verbose=True):
     lines1 = pad_lines(lines1)
     lines2 = pad_lines(lines2)
+    # zip() stops at the shorter list, so a result that gained lines would compare equal.
+    # Pad the shorter side with empty lines: an extra line carrying numbers then fails,
+    # while an extra blank line is ignored like any other line without numbers.
+    if len(lines1) != len(lines2):
+        length = max(len(lines1), len(lines2))
+        lines1 += [''] * (length - len(lines1))
+        lines2 += [''] * (length - len(lines2))
 
     compare = []
     for l1, l2 in zip(lines1, lines2):
