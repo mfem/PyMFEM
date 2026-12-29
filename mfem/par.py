@@ -103,6 +103,7 @@ from mfem._par.multivector import *
 from mfem._par.dgmassinv import *
 from mfem._par.lor import *
 from mfem._par.filteredsolver import *
+from mfem._par.mixed_system import *
 from mfem._par.bounds import *
 from mfem._par.integrator import *
 
@@ -174,6 +175,11 @@ except:
 
 try:
     import mfem._par.dpg as dpg
+except:
+    pass
+
+try:
+    import mfem._par.hdg as hdg
 except:
     pass
 

@@ -88,6 +88,7 @@ from mfem._ser.submesh import *
 from mfem._ser.transfermap import *
 from mfem._ser.hyperbolic import *
 from mfem._ser.filteredsolver import *
+from mfem._ser.mixed_system import *
 
 import mfem._ser.array as array
 import mfem._ser.blockoperator as blockoperator
@@ -121,5 +122,10 @@ except:
 
 try:
     import mfem._ser.dpg as dpg
+except:
+    pass
+
+try:
+    import mfem._ser.hdg as hdg
 except:
     pass

@@ -91,6 +91,17 @@ namespace mfem {
     self._integrators.append(bfi)
     bfi.thisown=0
    %}
+%pythonprepend MixedBilinearForm::AddInteriorFaceIntegrator %{
+    if not hasattr(self, "_integrators"): self._integrators = []
+    self._integrators.append(bfi)
+    bfi.thisown=0
+   %}
+%pythonprepend MixedBilinearForm::AddBdrFaceIntegrator %{
+    if not hasattr(self, "_integrators"): self._integrators = []
+    bfi = args[0]
+    self._integrators.append(bfi)
+    bfi.thisown=0
+   %}
 %pythonprepend MixedBilinearForm::AddTraceFaceIntegrator %{
     if not hasattr(self, "_integrators"): self._integrators = []
     self._integrators.append(bfi)
